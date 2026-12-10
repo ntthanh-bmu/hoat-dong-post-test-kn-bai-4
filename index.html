@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bài 4 — Công tác tiêu chuẩn hóa thuốc: Hoạt động Post-test</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --blue:#1F4E79;
+  --blue-deep:#16324F;
+  --blue-mid:#7FA8C9;
+  --blue-pale:#D6E4F0;
+  --blue-mist:#EEF4F9;
+  --accent:#E67E22;
+  --accent-soft:#FDF0E3;
+  --ink:#1B2A38;
+  --ink-soft:#44586A;
+  --line:#C3D3E0;
+  --card:#FFFFFF;
+  --ok:#1E7A46;
+  --ok-soft:#E6F4EC;
+  --blood:#C0392B;
+  --blood-soft:#FBEAE8;
+  --warn:#9A6B12;
+  --chip:#FFFFFF;
+  --pool:#EFF4F9;
+  --shadow:0 1px 3px rgba(22,50,79,.14),0 4px 14px rgba(22,50,79,.08);
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --blue:#9DBEDD;
+    --blue-deep:#0E2237;
+    --blue-mid:#5E87AD;
+    --blue-pale:#1B3247;
+    --blue-mist:#122434;
+    --accent:#F0A35E;
+    --accent-soft:#3A2A18;
+    --ink:#E7EEF4;
+    --ink-soft:#A9BCCB;
+    --line:#33506A;
+    --card:#182E44;
+    --ok:#7CC79B;
+    --ok-soft:#173528;
+    --blood:#E88A7D;
+    --blood-soft:#3A211D;
+    --warn:#E0BC6A;
+    --chip:#1E3A52;
+    --pool:#132A3E;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--blue-pale) 0,var(--blue-mist) 340px,var(--blue-mist) 100%);
+  line-height:1.55;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+header{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--blue-deep) 0%,#1F4E79 62%,#2E6DA4 100%);color:#F2F6F8}
+@media (prefers-color-scheme: dark){header{background:linear-gradient(160deg,#0B1C2E 0%,#14324E 62%,#1B4266 100%)}}
+header .wrap{padding-top:26px;padding-bottom:20px;position:relative;z-index:2}
+header h1{font-size:clamp(22px,5.4vw,32px);line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:.1px}
+header .quote{margin:0;font-size:15.5px;color:#C9D9E2;font-style:italic}
+header .meta{margin:10px 0 0;font-size:13px;color:#A9C6DA}
+.hero-art{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-fig{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#DCE8EF}
+.hero-fig svg{flex:none}
+section.act{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-top:22px;padding:20px 18px 22px}
+section.act>h2{margin:0;font-size:20px;line-height:1.3;color:var(--blue);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+section.act>h2 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+@media (prefers-color-scheme: dark){section.act>h2 .tag{background:#33556E;color:#EAF2F7}}
+.de-bai{border-left:4px solid var(--blue-mid);background:var(--pool);border-radius:0 var(--radius) var(--radius) 0;padding:12px 14px;margin:14px 0 18px}
+.de-bai .db-label{font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin:0 0 4px}
+.de-bai p{margin:0;font-size:15px}
+.lo-line{font-size:13px;color:var(--ink-soft);margin:-8px 0 14px}
+.score-line{font-weight:700;font-size:15px;color:var(--blue);background:var(--blue-pale);border-radius:var(--radius);padding:9px 13px;margin:0 0 14px;display:inline-block}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{
+  appearance:none;border-radius:var(--radius);border:1.5px solid var(--blue);
+  background:var(--blue);color:#fff;font-size:15px;font-weight:600;padding:11px 20px;min-height:44px;cursor:pointer;
+}
+@media (prefers-color-scheme: dark){.btn{background:#33556E;border-color:#33556E;color:#F0F6FA}}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.blank:focus-visible,.dcard:focus-visible,textarea:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}
+.feedback{border-radius:var(--radius);padding:12px 14px;margin-top:14px;font-size:14.5px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1.5px solid var(--ok)}
+.feedback.bad{background:var(--blood-soft);border:1.5px solid var(--blood)}
+.feedback p{margin:0}
+.feedback p+p{margin-top:6px}
+.hint-box{border:1.5px solid var(--blue);background:var(--blue-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px}
+.hint-box p{margin:0 0 6px}
+.hint-box ul{margin:0;padding-left:20px}
+.hint-box li+li{margin-top:4px}
+.retry-reminder{border:1.5px solid var(--warn);background:var(--blue-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px;font-weight:600}
+.retry-reminder p{margin:0}
+h3.part-title{font-size:16.5px;margin:20px 0 4px;color:var(--ink)}
+h3.part-title:first-of-type{margin-top:4px}
+.part-note{font-size:13.5px;color:var(--ink-soft);margin:0 0 10px}
+.passage{background:var(--pool);border-radius:var(--radius);padding:14px 16px;font-size:15px;margin:0 0 14px;line-height:1.9}
+.passage p{margin:0}
+.passage p+p{margin-top:10px}
+.blank-wrap{white-space:nowrap}
+.blank-num{font-weight:700;color:var(--blue);font-size:13px}
+.blank{
+  width:150px;max-width:100%;border:1.5px solid var(--blue-mid);border-radius:8px;
+  padding:7px 10px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink);margin:0 2px;
+}
+.blank.wrong{border-color:var(--blood);background:var(--blood-soft)}
+.blank.right{border-color:var(--ok);background:var(--ok-soft)}
+.blank:disabled{opacity:1}
+.answer-note{font-size:13px;font-weight:700;color:var(--ok);white-space:normal}
+.card-bank{border:1.5px dashed var(--blue-mid);border-radius:var(--radius);background:var(--pool);padding:12px;min-height:60px;margin-top:10px}
+.bank-label{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.dcards{display:flex;flex-wrap:wrap;gap:8px}
+.dcard{
+  appearance:none;border:1.5px solid var(--blue-mid);background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:10px 14px;font-size:14px;line-height:1.35;cursor:grab;text-align:left;
+  min-height:44px;max-width:100%;box-shadow:0 1px 2px rgba(22,50,79,.12);
+}
+.dcard:active{cursor:grabbing}
+.dcard.selected{border-color:var(--blue);background:var(--blue-pale);outline:2px solid var(--blue);outline-offset:1px;font-weight:600}
+.dcard.locked{border-color:var(--ok);background:var(--ok-soft);cursor:default;font-weight:600}
+.dcard.wrong{border-color:var(--blood);background:var(--blood-soft)}
+.bins{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.bin{border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;min-height:96px;background:var(--card)}
+.bin.drag-over{border-color:var(--blue);background:var(--blue-pale)}
+.bin h4{margin:0 0 8px;font-size:14.5px;color:var(--blue);line-height:1.4}
+.bin .dcards{min-height:44px}
+.bin-empty{font-size:13px;color:var(--ink-soft);font-style:italic;margin:2px 0}
+.bin.distractor{border-style:dashed}
+.part-msg{font-size:14px;font-weight:700;color:var(--blue);margin-top:12px}
+textarea{
+  width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:10px 12px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink);resize:vertical;
+}
+textarea:disabled{opacity:.8}
+.model-box{display:none;margin-top:16px;background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:var(--radius);padding:14px 16px;font-size:14.5px}
+.model-box.show{display:block}
+.model-box .mb-label{font-weight:700;color:var(--ok);margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.model-box p{margin:0 0 8px}
+.model-box p:last-child{margin-bottom:0}
+table.criteria{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+table.criteria th,table.criteria td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.criteria th{background:var(--pool);color:var(--blue)}
+.grand-score{font-size:15px;font-weight:700;color:var(--blue);background:var(--blue-pale);border-radius:var(--radius);padding:10px 13px;margin-top:16px}
+.scenario{background:var(--pool);border-radius:var(--radius);padding:12px 14px;font-size:14.5px;margin:0 0 6px}
+.scenario p{margin:0}
+.count-line{font-size:13px;color:var(--ink-soft);margin-top:8px}
+.done-line{font-size:14.5px;font-weight:700;color:var(--ok);margin-top:14px}
+@media(max-width:400px){
+  section.act{padding:16px 12px 18px}
+  .blank{width:120px;font-size:13.5px}
+  .dcard{font-size:13.5px;padding:9px 12px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 880 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="760" cy="105" r="72" fill="none" stroke="#7FA8C9" stroke-width="10" stroke-dasharray="150 302" stroke-linecap="round" opacity=".8"/>
+      <circle cx="760" cy="105" r="72" fill="none" stroke="#E67E22" stroke-width="10" stroke-dasharray="150 302" stroke-dashoffset="-150" stroke-linecap="round" opacity=".85"/>
+      <circle cx="760" cy="105" r="72" fill="none" stroke="#D6E4F0" stroke-width="10" stroke-dasharray="150 302" stroke-dashoffset="-302" stroke-linecap="round" opacity=".9"/>
+      <circle cx="760" cy="105" r="46" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>
+      <text x="760" y="100" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">TIÊU CHUẨN</text>
+      <text x="760" y="118" text-anchor="middle" fill="#D6E4F0" font-size="11" font-family="Segoe UI, system-ui, sans-serif">xây dựng · áp dụng</text>
+      <text x="760" y="133" text-anchor="middle" fill="#D6E4F0" font-size="11" font-family="Segoe UI, system-ui, sans-serif">· cập nhật ·</text>
+      <g transform="translate(60,96)">
+        <rect x="0" y="0" width="86" height="112" rx="6" fill="#FFFFFF" opacity=".94"/>
+        <rect x="0" y="0" width="86" height="26" rx="6" fill="#1F4E79"/>
+        <rect x="0" y="20" width="86" height="6" fill="#1F4E79"/>
+        <text x="43" y="18" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">TIÊU CHUẨN CƠ SỞ</text>
+        <rect x="10" y="38" width="66" height="5" rx="2.5" fill="#7FA8C9"/>
+        <rect x="10" y="50" width="66" height="5" rx="2.5" fill="#B9CFE2"/>
+        <rect x="10" y="62" width="48" height="5" rx="2.5" fill="#B9CFE2"/>
+        <rect x="10" y="82" width="66" height="5" rx="2.5" fill="#D6E4F0"/>
+        <rect x="10" y="94" width="66" height="5" rx="2.5" fill="#D6E4F0"/>
+        <circle cx="68" cy="68" r="9" fill="none" stroke="#E67E22" stroke-width="2"/>
+        <path d="M63 68l3.5 3.5L72 65" fill="none" stroke="#E67E22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(180,128)">
+        <rect x="0" y="18" width="58" height="62" rx="8" fill="#FFFFFF" opacity=".92"/>
+        <rect x="8" y="0" width="42" height="24" rx="5" fill="#E67E22"/>
+        <circle cx="20" cy="48" r="7" fill="#1F4E79"/>
+        <circle cx="38" cy="48" r="7" fill="#1F4E79"/>
+        <circle cx="29" cy="64" r="7" fill="#1F4E79"/>
+      </g>
+      <path d="M300 150 C360 120 420 120 470 150" fill="none" stroke="#7FA8C9" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M470 150 C520 175 570 175 620 150" fill="none" stroke="#E67E22" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <circle cx="300" cy="150" r="5" fill="#D6E4F0"/>
+      <circle cx="470" cy="150" r="5" fill="#7FA8C9"/>
+      <circle cx="620" cy="150" r="5" fill="#E67E22"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h1>Bài 4 — Công tác tiêu chuẩn hóa thuốc: Hoạt động Post-test</h1>
+    <p class="quote">“Vòng tròn đã khép kín — bây giờ hãy điền, nối và viết phương án của chính bạn.”</p>
+    <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 4 — Công tác tiêu chuẩn hóa thuốc</p>
+    <div class="hero-icons" aria-hidden="true">
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5" stroke-linecap="round"/></svg>
+        Bìa tiêu chuẩn cơ sở
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9M12 7a5 5 0 0 1 5 5" stroke-linecap="round"/></svg>
+        Vòng tròn khép kín
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M7 7h10l-1 13a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2L7 7z" stroke-linejoin="round"/></svg>
+        Lọ thuốc viên nén
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="act" id="hd4" aria-labelledby="hd4-title">
+    <h2><span class="tag">Hoạt động 4</span><span id="hd4-title">Điền số liệu còn thiếu</span></h2>
+    <div class="de-bai">
+      <p class="db-label">Đề bài</p>
+      <p>Hãy điền từ/số còn thiếu vào 8 chỗ trống trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</p>
+    </div>
+    <p class="lo-line">LO3, LO6 · khoảng 10 phút</p>
+    <p class="score-line" id="hd4-score" aria-live="polite">Đã đúng 0/8</p>
+    <h3 class="part-title">Đoạn A — Xây dựng mức chất lượng từ số liệu thực nghiệm</h3>
+    <div class="passage">
+      <p>Khi xây dựng mức chất lượng mà Dược điển chưa có quy định, việc xây dựng được căn cứ vào số liệu thực nghiệm của ít nhất <span class="blank-wrap"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" aria-label="Chỗ trống 1" /><span class="answer-note" data-note="1"></span></span> lô sản phẩm thử có quy trình sản xuất ổn định. Với mỗi lô thí nghiệm lấy <span class="blank-wrap"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" aria-label="Chỗ trống 2" /><span class="answer-note" data-note="2"></span></span> mẫu thử, tổng số thử nghiệm phân tích từ <span class="blank-wrap"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" aria-label="Chỗ trống 3" /><span class="answer-note" data-note="3"></span></span> mẫu. Từ các kết quả này, tính giá trị trung bình và độ lệch chuẩn chung, vận dụng các quy tắc của toán thống kê để xử lý số liệu thực nghiệm và lấy giá trị trung bình khi xây dựng mức chất lượng.</p>
+    </div>
+    <h3 class="part-title">Đoạn B — Cập nhật, kiểm tra và lưu trữ tiêu chuẩn</h3>
+    <div class="passage">
+      <p>Đối với thuốc đã được cấp phép lưu hành, trong thời hạn tối đa <span class="blank-wrap"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" aria-label="Chỗ trống 4" /><span class="answer-note" data-note="4"></span></span> kể từ thời điểm phiên bản dược điển mới nhất được ban hành, cơ sở đăng ký, cơ sở sản xuất có trách nhiệm cập nhật tiêu chuẩn chất lượng thuốc theo quy định tại phiên bản dược điển đó. Trong quá trình sản xuất, việc kiểm tra áp dụng tiêu chuẩn được tiến hành với <span class="blank-wrap"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" aria-label="Chỗ trống 5" /><span class="answer-note" data-note="5"></span></span> lô sản xuất tại cơ sở. Ví dụ về quy trình thử độ đồng đều khối lượng của viên nén hàm lượng 500 mg: cân riêng biệt 20 đơn vị lấy ngẫu nhiên, tính khối lượng trung bình một viên; yêu cầu không được có quá hai đơn vị có khối lượng nằm ngoài giới hạn chênh lệch <span class="blank-wrap"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" autocomplete="off" aria-label="Chỗ trống 6" /><span class="answer-note" data-note="6"></span></span> so với khối lượng trung bình và không được có đơn vị nào có khối lượng vượt gấp đôi giới hạn cho phép (<span class="blank-wrap"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" autocomplete="off" aria-label="Chỗ trống 7" /><span class="answer-note" data-note="7"></span></span>). Các bản gốc của tiêu chuẩn phải được lưu giữ tại <span class="blank-wrap"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" autocomplete="off" aria-label="Chỗ trống 8" /><span class="answer-note" data-note="8"></span></span>; chỉ dùng các bản sao cho phòng kiểm nghiệm.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="hd4-check" type="button">Kiểm tra</button>
+      <button class="btn ghost" id="hd4-reset" type="button" disabled>Làm lại</button>
+    </div>
+    <div class="feedback" id="hd4-feedback" role="status"></div>
+  </section>
+
+  <section class="act" id="hd5" aria-labelledby="hd5-title">
+    <h2><span class="tag">Hoạt động 5</span><span id="hd5-title">Nối yêu cầu với quy trình phân tích và nối trường hợp với cách xử lý</span></h2>
+    <div class="de-bai">
+      <p class="db-label">Đề bài</p>
+      <p>Hãy nối mỗi yêu cầu và mỗi cơ sở khoa học với mô tả đúng của nó (Phần A), rồi nối mỗi trường hợp xây dựng tiêu chuẩn với cách xử lý đúng (Phần B).</p>
+    </div>
+    <p class="lo-line">LO5, LO8 · khoảng 10 phút</p>
+    <p class="score-line" id="hd5-score" aria-live="polite">Đã đúng 0/12</p>
+    <h3 class="part-title">Phần A — Nối yêu cầu và cơ sở khoa học với mô tả đúng</h3>
+    <p class="part-note">Kéo thả trên máy tính, chạm–chạm trên điện thoại. Phần A có 1 thẻ gây nhiễu không thuộc mô tả nào — hãy kéo thẻ đó vào ô “Không thuộc mô tả nào”.</p>
+    <div class="card-bank" id="bank-a">
+      <p class="bank-label">Thẻ yêu cầu và cơ sở khoa học — Phần A</p>
+      <div class="dcards" id="cards-a"></div>
+    </div>
+    <div class="bins" id="bins-a"></div>
+    <div class="btn-row">
+      <button class="btn" type="button" data-check="A">Kiểm tra Phần A</button>
+      <button class="btn ghost" type="button" data-reset="A" disabled>Làm lại</button>
+    </div>
+    <p class="part-msg" data-msg="A"></p>
+    <div class="feedback" data-feedback="A" role="status"></div>
+    <h3 class="part-title">Phần B — Nối trường hợp với cách xử lý</h3>
+    <p class="part-note">Kéo thả trên máy tính, chạm–chạm trên điện thoại.</p>
+    <div class="card-bank" id="bank-b">
+      <p class="bank-label">Thẻ trường hợp — Phần B</p>
+      <div class="dcards" id="cards-b"></div>
+    </div>
+    <div class="bins" id="bins-b"></div>
+    <div class="btn-row">
+      <button class="btn" type="button" data-check="B">Kiểm tra Phần B</button>
+      <button class="btn ghost" type="button" data-reset="B" disabled>Làm lại</button>
+    </div>
+    <p class="part-msg" data-msg="B"></p>
+    <div class="feedback" data-feedback="B" role="status"></div>
+  </section>
+
+  <section class="act" id="hd6" aria-labelledby="hd6-title">
+    <h2><span class="tag">Hoạt động 6</span><span id="hd6-title">Viết phương án xây dựng tiêu chuẩn cơ sở</span></h2>
+    <div class="de-bai">
+      <p class="db-label">Đề bài</p>
+      <p>Hãy viết phương án xây dựng tiêu chuẩn cơ sở của bạn (5–7 câu), trả lời đúng các câu hỏi (a), (b), (c) trong tình huống dưới đây.</p>
+    </div>
+    <p class="lo-line">LO6, LO8 · khoảng 15 phút</p>
+    <div class="scenario">
+      <p><strong>Tình huống — Cơ sở sản xuất viên nén paracetamol 500 mg cần xây dựng tiêu chuẩn cơ sở:</strong> Một cơ sở sản xuất thuốc chuẩn bị xây dựng tiêu chuẩn cơ sở cho viên nén paracetamol 500 mg. Chuyên luận tương ứng của Dược điển Việt Nam có quy định về chỉ tiêu định tính và định lượng bằng phương pháp quang phổ UV – Vis, nhưng cơ sở đã được trang bị hệ thống sắc ký lỏng hiệu năng cao. Hãy viết phương án xây dựng tiêu chuẩn cơ sở của bạn (5–7 câu), trả lời đúng các câu hỏi: (a) cần chuẩn bị những gì trước khi xây dựng tiêu chuẩn cơ sở; (b) xây dựng nội dung về kỹ thuật và phương pháp thử như thế nào, kể cả cách xử lý phương pháp định lượng khi cơ sở muốn dùng sắc ký lỏng hiệu năng cao; (c) xây dựng tiêu chuẩn về đóng gói, bảo quản, hạn dùng và bản thuyết minh như thế nào.</p>
+    </div>
+    <p class="part-note">Tình huống là giả định, không phải hồ sơ sản xuất thật. Đáp án mẫu chỉ hiện sau khi bạn nộp bài.</p>
+    <label for="hd6-essay" style="font-weight:600;font-size:14.5px">Phương án của bạn (5–7 câu):</label>
+    <textarea id="hd6-essay" placeholder="Viết phương án của bạn tại đây, trả lời đủ (a), (b), (c)…"></textarea>
+    <p class="count-line" id="hd6-count">Số câu: 0</p>
+    <div class="btn-row">
+      <button class="btn" id="hd6-submit" type="button">Nộp bài</button>
+    </div>
+    <div class="feedback" id="hd6-feedback" role="status"></div>
+    <div class="model-box" id="hd6-model">
+      <p class="mb-label">Đáp án mẫu</p>
+      <p><strong>(a)</strong> Chuẩn bị mẫu thử trên 3 lô sản phẩm thử nghiệm, chuẩn bị tài liệu là các văn bản pháp lý liên quan đến công tác tiêu chuẩn hóa do Bộ Y tế ban hành, Dược điển Việt Nam và các Dược điển tham chiếu, chuẩn bị trang thiết bị, dụng cụ thí nghiệm và chất chuẩn, dung môi, hóa chất, thuốc thử đạt yêu cầu.</p>
+      <p><strong>(b)</strong> Xây dựng nội dung về kỹ thuật: ghi rõ tên dược chất, các tá dược và công thức pha chế; liệt kê đủ chỉ tiêu kỹ thuật cho viên nén, áp dụng mức chỉ tiêu có sẵn trong Dược điển và kiểm tra lại trên các mẫu thử; đối với chỉ tiêu định lượng, xây dựng và thẩm định quy trình định lượng paracetamol bằng phương pháp sắc ký lỏng hiệu năng cao, chứng minh quy trình này tương đương hoặc ưu việt hơn quy trình chính tắc; thử với mẫu lấy từ ít nhất 3 lô sản xuất thử, mỗi lô 6 đến 10 mẫu thử, tổng số 18 đến 30 mẫu, tính giá trị trung bình và độ lệch chuẩn chung để đề nghị mức chất lượng.</p>
+      <p><strong>(c)</strong> Xây dựng tiêu chuẩn về đóng gói, bảo quản, hạn dùng trên kết quả nghiên cứu độ ổn định của sản phẩm, ghi rõ điều kiện bảo quản và hạn dùng, nhãn thuốc đáp ứng quy định về ghi nhãn thuốc; viết dự thảo phương pháp thử cho từng chỉ tiêu chất lượng và bản thuyết minh lý do chọn phương pháp kèm các bảng số liệu thực nghiệm, phổ đồ, sắc ký đồ và tài liệu tham khảo.</p>
+      <table class="criteria">
+        <thead><tr><th>Tiêu chí chấm</th><th>Điểm</th></tr></thead>
+        <tbody>
+          <tr><td>Đúng các nội dung chuẩn bị</td><td>2</td></tr>
+          <tr><td>Đúng cách xây dựng nội dung kỹ thuật và mức chất lượng</td><td>2</td></tr>
+          <tr><td>Đúng cách xử lý phương pháp định lượng bằng sắc ký lỏng hiệu năng cao (xây dựng, thẩm định, chứng minh tương đương hoặc ưu việt hơn quy trình chính tắc)</td><td>3</td></tr>
+          <tr><td>Đúng tiêu chuẩn về đóng gói, bảo quản, hạn dùng và bản thuyết minh</td><td>2</td></tr>
+          <tr><td>Trình bày mạch lạc, đủ 5–7 câu, trả lời đủ (a), (b), (c)</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="done-line" id="hd6-done" style="display:none">Bạn đã nộp phương án. Hãy đối chiếu bài viết của bạn với đáp án mẫu và tiêu chí chấm ở trên.</p>
+  </section>
+
+  <div class="grand-score" id="hd6-total" role="status">Post-test Bài 4: hoàn thành cả 3 hoạt động để củng cố vòng tròn khép kín — xây dựng, áp dụng rồi cập nhật.</div>
+
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+var REMINDER_PT="Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.";
+function hintBoxHTML(hints){
+  if(!hints||!hints.length)return "";
+  var items=hints.map(function(h){return "<li>"+h+"</li>";}).join("");
+  return '<div class="hint-box"><p><strong>Gợi ý ôn tập</strong></p><ul>'+items+'</ul></div>';
+}
+function reminderHTML(){return '<div class="retry-reminder"><p>'+REMINDER_PT+'</p></div>';}
+function showFeedbackEl(el,good,html){el.className="feedback show "+(good?"good":"bad");el.innerHTML=html;}
+function hideFeedbackEl(el){el.className="feedback";el.innerHTML="";}
+
+/* ---------- HĐ4: điền số liệu ---------- */
+var ANSWERS={
+  1:{label:"3 lô",accept:["3 lô","3"]},
+  2:{label:"6 đến 10 mẫu thử",accept:["6 đến 10 mẫu thử","6-10 mẫu thử","6 đến 10","6-10"]},
+  3:{label:"18 đến 30 mẫu",accept:["18 đến 30 mẫu","18-30 mẫu","18 đến 30","18-30"]},
+  4:{label:"02 năm",accept:["02 năm","2 năm"]},
+  5:{label:"100%",accept:["100%","100 phần trăm","100"]},
+  6:{label:"± 5,0%",accept:["± 5,0%","±5,0%","± 5%","±5%","± 5.0%","±5.0%","± 5","±5"]},
+  7:{label:"± 10,0%",accept:["± 10,0%","±10,0%","± 10%","±10%","± 10.0%","±10.0%","± 10","±10"]},
+  8:{label:"bộ phận lưu trữ tiêu chuẩn",accept:["bộ phận lưu trữ tiêu chuẩn"]}
+};
+var HINTS_HD4={
+  1:"Ôn lại cách xây dựng mức chất lượng từ số liệu thực nghiệm — số lô sản phẩm thử nghiệm là bao nhiêu.",
+  2:"Ôn lại cách xây dựng mức chất lượng từ số liệu thực nghiệm — số mẫu thử lấy ở mỗi lô thí nghiệm.",
+  3:"Ôn lại cách xây dựng mức chất lượng từ số liệu thực nghiệm — tổng số mẫu thử nghiệm phân tích.",
+  4:"Ôn lại quy định về cập nhật tiêu chuẩn — chú ý phân biệt hai trường hợp 02 năm với nhau.",
+  5:"Ôn lại phần kiểm tra áp dụng tiêu chuẩn — kiểm tra với bao nhiêu lô sản xuất tại cơ sở.",
+  6:"Ôn lại ví dụ độ đồng đều khối lượng của viên nén 500 mg — giới hạn chênh lệch so với khối lượng trung bình.",
+  7:"Ôn lại ví dụ độ đồng đều khối lượng của viên nén 500 mg — giới hạn gấp đôi giới hạn cho phép.",
+  8:"Ôn lại phần lưu trữ tiêu chuẩn — bản gốc của tiêu chuẩn được lưu giữ ở đâu."
+};
+var HD4_GOOD="Đúng 8/8. Ba mốc số liệu của số lô thử nghiệm là 3 lô — 6 đến 10 mẫu/lô — 18 đến 30 mẫu; hai mốc thời hạn 02 năm là hai trường hợp khác nhau; giới hạn ± 5,0% và ± 10,0% là của ví dụ độ đồng đều khối lượng viên nén 500 mg.";
+var hd4State={attempts:0,done:false,retryUsed:false};
+function norm(s){
+  if(s==null)return "";
+  var t=String(s).toLowerCase();
+  t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  t=t.replace(/\+\/-/g,"±").replace(/,/g,".").replace(/\s+/g,"").replace(/\.+$/,"");
+  t=t.replace(/^0+(?=\d)/,"");
+  return t;
+}
+function blankCorrect(n){
+  var val=norm($("b"+n).value);
+  if(!val)return false;
+  return ANSWERS[n].accept.some(function(a){return norm(a)===val;});
+}
+function showAnswerNotes(){
+  Object.keys(ANSWERS).forEach(function(n){
+    var note=document.querySelector('[data-note="'+n+'"]');
+    if(note)note.textContent=" → "+ANSWERS[n].label;
+  });
+}
+function clearAnswerNotes(){
+  document.querySelectorAll("[data-note]").forEach(function(el){el.textContent="";});
+}
+$("hd4-check").addEventListener("click",function(){
+  if(hd4State.done)return;
+  var anyFilled=false;
+  for(var n=1;n<=8;n++){if($("b"+n).value.trim()){anyFilled=true;break;}}
+  if(!anyFilled){
+    showFeedbackEl($("hd4-feedback"),false,"<p>Hãy điền vào các chỗ trống trước khi kiểm tra.</p>");
+    return;
+  }
+  hd4State.attempts++;
+  var correct=0;var wrongNs=[];
+  for(var m=1;m<=8;m++){
+    var inp=$("b"+m);
+    if(blankCorrect(m)){
+      correct++;
+      inp.classList.add("right");inp.classList.remove("wrong");inp.disabled=true;
+    }else{
+      wrongNs.push(m);
+      inp.classList.add("wrong");inp.classList.remove("right");
+    }
+  }
+  $("hd4-score").textContent="Đã đúng "+correct+"/8";
+  if(correct===8){
+    hd4State.done=true;
+    showFeedbackEl($("hd4-feedback"),true,"<p>"+HD4_GOOD+"</p>");
+    showAnswerNotes();
+    $("hd4-reset").disabled=true;$("hd4-check").disabled=true;
+  }else if(hd4State.attempts===1){
+    var hints=wrongNs.map(function(n){return HINTS_HD4[n];}).filter(Boolean);
+    showFeedbackEl($("hd4-feedback"),false,"<p>Đúng "+correct+"/8 chỗ trống. Các chỗ trống đúng đã được khóa lại; các chỗ trống tô đỏ cần điền lại — hoặc bấm “Làm lại” để điền lại từ đầu (chỉ được làm lại 1 lần).</p>"+hintBoxHTML(hints)+reminderHTML());
+    $("hd4-reset").disabled=false;
+  }else{
+    hd4State.done=true;
+    for(var k=1;k<=8;k++){$("b"+k).disabled=true;}
+    showFeedbackEl($("hd4-feedback"),false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correct+"/8). Đáp án đúng đã ghi ngay sau mỗi chỗ trống — hãy đọc kỹ để ôn lại.</p>");
+    showAnswerNotes();
+    $("hd4-reset").disabled=true;$("hd4-check").disabled=true;
+  }
+});
+$("hd4-reset").addEventListener("click",function(){
+  if(hd4State.done||hd4State.attempts!==1||hd4State.retryUsed)return;
+  hd4State.retryUsed=true;
+  for(var n=1;n<=8;n++){
+    var inp=$("b"+n);
+    if(!inp.classList.contains("right")){inp.value="";inp.classList.remove("wrong");}
+  }
+  hideFeedbackEl($("hd4-feedback"));
+  $("hd4-reset").disabled=true;
+});
+
+/* ---------- HĐ5: nối ---------- */
+var PARTS={
+  A:{total:8,
+    cards:[
+      {id:"pa1",bin:"ba1",text:"Tính tiên tiến"},
+      {id:"pa2",bin:"ba2",text:"Tính thực tế"},
+      {id:"pa3",bin:"ba3",text:"Tính kinh tế"},
+      {id:"pa4",bin:"ba4",text:"Tính an toàn"},
+      {id:"pa5",bin:"ba5",text:"Tiến bộ khoa học và công nghệ"},
+      {id:"pa6",bin:"ba6",text:"Kết quả nghiên cứu và thử nghiệm"},
+      {id:"pa7",bin:"ba7",text:"Tính thống nhất"},
+      {id:"pax",bin:"none",text:"Độ đặc hiệu, miền giá trị, độ đúng, độ chính xác, giới hạn phát hiện, giới hạn định lượng"}
+    ],
+    cardOrder:["pa3","pa6","pa1","pax","pa5","pa2","pa7","pa4"],
+    bins:[
+      {id:"ba1",text:"Tính tiên tiến về khoa học của một quy trình phân tích được thể hiện qua độ đặc hiệu, độ đúng, độ chính xác của kết quả phân tích mẫu thuốc."},
+      {id:"ba2",text:"Quy trình phân tích phải thực hiện được trong các điều kiện về cơ sở vật chất của phòng thí nghiệm và trình độ khoa học, kỹ năng chuyên môn của người phân tích của tổ chức, cơ sở xây dựng tiêu chuẩn."},
+      {id:"ba3",text:"Một quy trình phân tích càng ít chi phí về dung môi, hóa chất, trang thiết bị nhưng vẫn đáp ứng các yêu cầu về kỹ thuật của tính tiên tiến sẽ được ưu tiên lựa chọn."},
+      {id:"ba4",text:"Trên tất cả, yêu cầu về an toàn lao động cần được chú ý; một quy trình phân tích cần được tối ưu về việc sử dụng dung môi, hóa chất hạn chế độc hại cho người và môi trường."},
+      {id:"ba5",text:"Tiến bộ khoa học và công nghệ, nhu cầu hiện tại và xu hướng phát triển của xã hội."},
+      {id:"ba6",text:"Kết quả của quá trình nghiên cứu của sản phẩm; kết quả đánh giá, thử nghiệm; kinh nghiệm thực tiễn; tham khảo và ứng dụng tiêu chuẩn nước ngoài, trừ trường hợp các tiêu chuẩn đó không phù hợp với đặc điểm về địa lý, khí hậu, kỹ thuật, công nghệ của Việt Nam hoặc ảnh hưởng đến lợi ích quốc gia."},
+      {id:"ba7",text:"Luôn bảo đảm tính thống nhất của tiêu chuẩn cơ sở và quy chuẩn kỹ thuật Việt Nam về thuốc."},
+      {id:"none",text:"Không thuộc mô tả nào",distractor:true}
+    ],
+    hint:"Ôn lại phần cơ sở khoa học và các yêu cầu đối với một quy trình phân tích — chú ý phân biệt yêu cầu với chỉ tiêu thẩm định.",
+    hints:{
+      pa1:"Ôn lại yêu cầu tính tiên tiến — thể hiện qua độ đặc hiệu, độ đúng, độ chính xác của kết quả phân tích mẫu thuốc.",
+      pa2:"Ôn lại yêu cầu tính thực tế — quy trình phải thực hiện được trong điều kiện cơ sở vật chất của phòng thí nghiệm và trình độ, kỹ năng của người phân tích.",
+      pa3:"Ôn lại yêu cầu tính kinh tế — càng ít chi phí về dung môi, hóa chất, trang thiết bị nhưng vẫn đáp ứng yêu cầu kỹ thuật của tính tiên tiến thì càng được ưu tiên.",
+      pa4:"Ôn lại yêu cầu tính an toàn — chú ý an toàn lao động, tối ưu việc dùng dung môi, hóa chất hạn chế độc hại cho người và môi trường.",
+      pa5:"Ôn lại cơ sở khoa học tiến bộ khoa học và công nghệ — nhu cầu hiện tại và xu hướng phát triển của xã hội.",
+      pa6:"Ôn lại cơ sở khoa học kết quả nghiên cứu và thử nghiệm — kết quả nghiên cứu, đánh giá, thử nghiệm, kinh nghiệm thực tiễn và tham khảo tiêu chuẩn nước ngoài.",
+      pa7:"Ôn lại cơ sở khoa học tính thống nhất — luôn bảo đảm tính thống nhất của tiêu chuẩn cơ sở và quy chuẩn kỹ thuật Việt Nam về thuốc.",
+      pax:"Ôn lại các chỉ tiêu thẩm định quy trình phân tích — độ đặc hiệu, miền giá trị, độ đúng, độ chính xác, giới hạn phát hiện, giới hạn định lượng là nội dung của thẩm định, không phải của yêu cầu hay cơ sở khoa học."
+    }
+  },
+  B:{total:4,
+    cards:[
+      {id:"pb1",bin:"bb1",text:"Mức chỉ tiêu có sẵn trong các Dược điển đã được cập nhật"},
+      {id:"pb2",bin:"bb2",text:"Mức chỉ tiêu chưa có quy định trong các Dược điển"},
+      {id:"pb3",bin:"bb3",text:"Dược điển Việt Nam chưa có quy chuẩn kỹ thuật quốc gia tương ứng"},
+      {id:"pb4",bin:"bb4",text:"Thuốc pha chế, bào chế tại cơ sở khám bệnh, chữa bệnh"}
+    ],
+    cardOrder:["pb3","pb1","pb4","pb2"],
+    bins:[
+      {id:"bb1",text:"Áp dụng các mức chỉ tiêu này và tiến hành kiểm tra lại trên các mẫu thử để xác định sự phù hợp."},
+      {id:"bb2",text:"Việc xây dựng sẽ được căn cứ vào số liệu thực nghiệm của ít nhất 3 lô sản xuất thử có quy trình sản xuất ổn định; tiến hành thực nghiệm và xử lý các số liệu theo toán thống kê và đề nghị mức chất lượng phù hợp."},
+      {id:"bb3",text:"Cơ sở xây dựng tiêu chuẩn trên cơ sở kết quả nghiên cứu khoa học hoặc theo quy định của Dược điển nước ngoài và được Bộ Y tế phê duyệt."},
+      {id:"bb4",text:"Việc kiểm nghiệm thực hiện theo tiêu chuẩn cơ sở nội bộ do cơ sở tự xây dựng, đánh giá sự phù hợp và được người đứng đầu cơ sở ban hành."}
+    ],
+    hint:"Ôn lại phần xây dựng yêu cầu chất lượng — chú ý phân biệt hai trường hợp ‘chưa có mức chỉ tiêu’ với ‘chưa có quy chuẩn kỹ thuật quốc gia’.",
+    hints:{
+      pb1:"Ôn lại trường hợp mức chỉ tiêu có sẵn trong các Dược điển đã được cập nhật — áp dụng các mức chỉ tiêu này và kiểm tra lại trên các mẫu thử.",
+      pb2:"Ôn lại trường hợp mức chỉ tiêu chưa có quy định trong các Dược điển — căn cứ vào số liệu thực nghiệm của ít nhất 3 lô sản xuất thử.",
+      pb3:"Ôn lại trường hợp Dược điển Việt Nam chưa có quy chuẩn kỹ thuật quốc gia tương ứng — căn cứ vào kết quả nghiên cứu khoa học hoặc Dược điển nước ngoài và được Bộ Y tế phê duyệt.",
+      pb4:"Ôn lại trường hợp thuốc pha chế, bào chế tại cơ sở khám bệnh, chữa bệnh — kiểm nghiệm theo tiêu chuẩn cơ sở nội bộ do cơ sở tự xây dựng và được người đứng đầu cơ sở ban hành."
+    }
+  }
+};
+var HD5_GOOD="Đúng 12/12. Điểm dễ nhầm nhất: tính tiên tiến thể hiện qua độ đặc hiệu, độ đúng, độ chính xác — còn các chỉ tiêu thẩm định (độ đặc hiệu, miền giá trị, độ đúng, độ chính xác, giới hạn phát hiện, giới hạn định lượng) là nội dung của thẩm định, không phải của yêu cầu; trường hợp chưa có mức chỉ tiêu thì căn cứ vào ít nhất 3 lô, còn trường hợp chưa có quy chuẩn kỹ thuật quốc gia thì căn cứ vào kết quả nghiên cứu khoa học hoặc Dược điển nước ngoài và được Bộ Y tế phê duyệt.";
+var partState={A:{attempts:0,done:false,retryUsed:false,correct:0},B:{attempts:0,done:false,retryUsed:false,correct:0}};
+var selectedCard=null;
+function msgOf(part){return document.querySelector('[data-msg="'+part+'"]');}
+function fbOf(part){return document.querySelector('[data-feedback="'+part+'"]');}
+function checkBtn(part){return document.querySelector('[data-check="'+part+'"]');}
+function resetBtn(part){return document.querySelector('[data-reset="'+part+'"]');}
+function updateHd5Score(){$("hd5-score").textContent="Đã đúng "+(partState.A.correct+partState.B.correct)+"/12";}
+function buildPart(part,keepAttempts){
+  var cfg=PARTS[part];
+  var cardsEl=$("cards-"+part.toLowerCase());cardsEl.innerHTML="";
+  cfg.cardOrder.forEach(function(id){
+    var c=null;cfg.cards.forEach(function(x){if(x.id===id)c=x;});
+    var card=document.createElement("button");
+    card.type="button";card.className="dcard";card.id="card-"+c.id;
+    card.textContent=c.text;card.draggable=true;card.dataset.part=part;card.dataset.card=c.id;
+    cardsEl.appendChild(card);
+  });
+  var binsEl=$("bins-"+part.toLowerCase());binsEl.innerHTML="";
+  cfg.bins.forEach(function(b){
+    var bin=document.createElement("div");
+    bin.className="bin"+(b.distractor?" distractor":"");bin.dataset.bin=b.id;
+    bin.innerHTML='<h4>'+b.text+'</h4><div class="dcards"><p class="bin-empty">Kéo thẻ vào đây</p></div>';
+    binsEl.appendChild(bin);
+  });
+  if(!keepAttempts){hideFeedbackEl(fbOf(part));msgOf(part).textContent="";}
+  refreshBins(part);
+}
+function refreshBins(part){
+  document.querySelectorAll("#bins-"+part.toLowerCase()+" .bin").forEach(function(bin){
+    var holder=bin.querySelector(".dcards");
+    var empty=holder.querySelector(".bin-empty");
+    if(holder.querySelector(".dcard")){if(empty)empty.remove();}
+    else if(!empty){var p=document.createElement("p");p.className="bin-empty";p.textContent="Kéo thẻ vào đây";holder.appendChild(p);}
+  });
+}
+function placeCard(card,container){
+  var empty=container.querySelector(".bin-empty");
+  if(empty)empty.remove();
+  container.appendChild(card);
+  var bank=$("cards-"+card.dataset.part.toLowerCase());
+  if(!bank.querySelector(".dcard")){
+    var p=document.createElement("p");p.className="bin-empty";p.textContent="Đã xếp hết các thẻ";
+    bank.appendChild(p);
+  }
+}
+function clearCardSelection(){if(selectedCard){selectedCard.classList.remove("selected");selectedCard=null;}}
+document.addEventListener("click",function(e){
+  var card=e.target.closest?e.target.closest(".dcard"):null;
+  if(card){
+    if(card.classList.contains("locked"))return;
+    if(selectedCard===card){clearCardSelection();return;}
+    clearCardSelection();selectedCard=card;card.classList.add("selected");
+    return;
+  }
+  var bin=e.target.closest?e.target.closest(".bin"):null;
+  if(bin&&selectedCard){
+    placeCard(selectedCard,bin.querySelector(".dcards"));clearCardSelection();
+    refreshBins(selectedCard?null:"A");["A","B"].forEach(refreshBins);
+    return;
+  }
+  var bank=e.target.closest?e.target.closest(".card-bank"):null;
+  if(bank&&selectedCard){
+    placeCard(selectedCard,$("cards-"+selectedCard.dataset.part.toLowerCase()));clearCardSelection();
+    ["A","B"].forEach(refreshBins);
+    return;
+  }
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")clearCardSelection();});
+document.addEventListener("dragstart",function(e){
+  var card=e.target.closest?e.target.closest(".dcard"):null;
+  if(!card||card.classList.contains("locked"))return;
+  e.dataTransfer.setData("text/plain",card.id);e.dataTransfer.effectAllowed="move";
+});
+document.addEventListener("dragover",function(e){
+  var bin=e.target.closest?e.target.closest(".bin"):null;
+  var bank=e.target.closest?e.target.closest(".card-bank"):null;
+  if(bin||bank){e.preventDefault();if(bin)bin.classList.add("drag-over");}
+});
+document.addEventListener("dragleave",function(e){
+  var bin=e.target.closest?e.target.closest(".bin"):null;
+  if(bin)bin.classList.remove("drag-over");
+});
+document.addEventListener("drop",function(e){
+  var bin=e.target.closest?e.target.closest(".bin"):null;
+  var bank=e.target.closest?e.target.closest(".card-bank"):null;
+  if(!bin&&!bank)return;
+  e.preventDefault();
+  var card=document.getElementById(e.dataTransfer.getData("text/plain"));
+  if(!card)return;
+  if(bin){bin.classList.remove("drag-over");placeCard(card,bin.querySelector(".dcards"));}
+  else if(bank){placeCard(card,$("cards-"+card.dataset.part.toLowerCase()));}
+  ["A","B"].forEach(refreshBins);
+});
+function showPartKey(part){
+  var cfg=PARTS[part];
+  var rows=cfg.cards.map(function(c){
+    var b="";cfg.bins.forEach(function(bb){if(bb.id===c.bin)b=bb.text;});
+    return "<li><strong>"+c.text+":</strong> "+b+"</li>";
+  }).join("");
+  var fb=fbOf(part);
+  fb.classList.add("show");
+  fb.innerHTML+="<p style=\"margin-top:10px\"><strong>Đáp án đúng</strong></p><ul>"+rows+"</ul>";
+}
+function checkPart(part){
+  var st=partState[part];
+  if(st.done)return;
+  var cfg=PARTS[part];
+  var anyPlaced=cfg.cards.some(function(c){var ch=$("card-"+c.id);return ch&&ch.closest(".bin");});
+  if(!anyPlaced){
+    showFeedbackEl(fbOf(part),false,"<p>Hãy đặt các thẻ vào ô trước khi kiểm tra. Gợi ý: "+cfg.hint+"</p>");
+    return;
+  }
+  st.attempts++;
+  var correct=0;var wrongIds=[];
+  cfg.cards.forEach(function(c){
+    var card=$("card-"+c.id);
+    if(!card)return;
+    if(card.classList.contains("locked")){correct++;return;}
+    var binEl=card.closest(".bin");
+    if(c.bin&&binEl&&binEl.dataset.bin===c.bin){
+      card.classList.add("locked");card.classList.remove("wrong");card.draggable=false;correct++;
+    }else{
+      wrongIds.push(c.id);
+      if(binEl)card.classList.add("wrong");
+    }
+  });
+  st.correct=correct;updateHd5Score();
+  if(correct>=cfg.total){
+    st.done=true;
+    msgOf(part).textContent="Phần "+part+": đúng "+correct+"/"+cfg.total+".";
+    if(partState.A.done&&partState.B.done){
+      showFeedbackEl(fbOf(part),true,"<p>"+HD5_GOOD+"</p>");
+    }else{
+      showFeedbackEl(fbOf(part),true,"<p>Đúng "+correct+"/"+cfg.total+".</p>");
+    }
+    checkBtn(part).disabled=true;resetBtn(part).disabled=true;
+  }else if(st.attempts===1){
+    var hints=[cfg.hint].concat(wrongIds.map(function(id){return cfg.hints[id];}).filter(Boolean));
+    msgOf(part).textContent="Phần "+part+": đúng "+correct+"/"+cfg.total+".";
+    showFeedbackEl(fbOf(part),false,"<p>Đúng "+correct+"/"+cfg.total+" thẻ. Các thẻ đúng đã được khóa lại; các thẻ tô đỏ vẫn ở trong ô — bạn có thể kéo chúng sang ô khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).</p>"+hintBoxHTML(hints)+reminderHTML());
+    resetBtn(part).disabled=false;
+  }else{
+    st.done=true;
+    msgOf(part).textContent="Phần "+part+": đúng "+correct+"/"+cfg.total+".";
+    showFeedbackEl(fbOf(part),false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correct+"/"+cfg.total+"). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ để ôn lại.</p>");
+    showPartKey(part);
+    checkBtn(part).disabled=true;resetBtn(part).disabled=true;
+  }
+  refreshBins(part);
+}
+function resetPart(part){
+  var st=partState[part];
+  if(st.done||st.attempts!==1||st.retryUsed)return;
+  st.retryUsed=true;
+  buildPart(part,true);
+  resetBtn(part).disabled=true;
+}
+["A","B"].forEach(function(part){
+  checkBtn(part).addEventListener("click",function(){checkPart(part);});
+  resetBtn(part).addEventListener("click",function(){resetPart(part);});
+  buildPart(part);
+});
+
+/* ---------- HĐ6: viết phương án ---------- */
+var hd6Submitted=false;
+function countSentences(text){
+  var parts=text.split(/[.!?…]+/).map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+  return parts.length;
+}
+$("hd6-essay").addEventListener("input",function(){
+  $("hd6-count").textContent="Số câu: "+countSentences($("hd6-essay").value);
+});
+$("hd6-submit").addEventListener("click",function(){
+  if(hd6Submitted)return;
+  var text=$("hd6-essay").value.trim();
+  if(text.length<20){
+    showFeedbackEl($("hd6-feedback"),false,"<p>Hãy viết phương án của bạn (5–7 câu) trước khi nộp bài.</p>");
+    return;
+  }
+  hd6Submitted=true;
+  $("hd6-essay").disabled=true;
+  $("hd6-submit").disabled=true;
+  $("hd6-model").classList.add("show");
+  $("hd6-done").style.display="block";
+  var n=countSentences(text);
+  showFeedbackEl($("hd6-feedback"),true,"<p>Đã nộp bài của bạn ("+n+" câu). Hãy đối chiếu với đáp án mẫu và tiêu chí chấm ở dưới — giảng viên chấm theo tiêu chí 10 điểm.</p>");
+});
+})();
+</script>
+</body>
+</html>
